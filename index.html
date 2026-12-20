@@ -163,6 +163,11 @@ nav .btn{min-height:42px;padding:0 16px;font-size:15px}
 .plan h3{font-size:22px}.plan .price{font-family:Archivo;font-size:40px;line-height:1}.plan .price small{font-size:16px;color:var(--mut);font-family:Inter}
 .plan ul{margin:6px 0 10px;padding-left:18px;color:var(--mut);font-size:15px}
 .plan .btn{margin-top:auto}
+.plan ul b{color:var(--ink)}
+.assure{color:var(--mut);font-size:13px;text-align:center;margin-top:2px}
+.trialcta{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border:1px dashed #4a4760;border-radius:16px;padding:16px 20px}
+.trialcta p{color:var(--ink);font-weight:500}.trialcta .btn{min-height:44px}
+.renewlink{margin-top:18px;background:none;border:0;color:var(--acc2);font:600 15px Inter,sans-serif;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
 .pixnote{margin-top:18px;color:var(--mut);font-size:15px}
 .guar{display:flex;gap:16px;align-items:flex-start;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
 .guar svg{flex:none;width:40px;height:40px;color:var(--ok)}.guar h3{font-size:19px;margin-bottom:6px}.guar p{color:var(--mut);font-size:15px}
@@ -190,16 +195,18 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
   <h2>Pague com Pix e receba a key na hora</h2>
   <div class="plans">
     <div class="plan"><h3>Mensal</h3><p class="price"><span data-price="mensal">R$ 19,90</span> <small>/ 30 dias</small></p>
-      <ul><li>Todos os recursos</li><li>1 PC</li><li>Ideal para experimentar</li></ul>
-      <button class="btn sec" type="button" data-buy="mensal">Comprar mensal</button></div>
+      <ul><li>Todos os recursos, 1 PC</li><li>Bom para usar num evento ou mês específico</li><li>Sem cobrança automática: renova se quiser</li></ul>
+      <button class="btn sec" type="button" data-buy="mensal">Comprar mensal</button><p class="assure">7 dias de garantia · Pix pelo Mercado Pago</p></div>
     <div class="plan best"><span class="tag">Melhor custo-benefício</span><h3>Anual</h3><p class="price"><span data-price="anual">R$ 149,90</span> <small>/ 1 ano</small></p>
-      <ul><li>Todos os recursos</li><li>1 PC</li><li>Sai bem mais barato que o mensal</li></ul>
-      <button class="btn pri" type="button" data-buy="anual">Comprar anual</button></div>
+      <ul><li>Todos os recursos, 1 PC</li><li>Sai por <b data-calc="anual-mes">R$ 12,49</b> por mês</li><li>Economia de <b data-calc="anual-eco">R$ 88,90</b> (<span data-calc="anual-pct">37%</span>) contra 12 meses do mensal</li></ul>
+      <button class="btn pri" type="button" data-buy="anual">Comprar anual</button><p class="assure">7 dias de garantia · Pix pelo Mercado Pago</p></div>
     <div class="plan"><h3>Vitalícia</h3><p class="price"><span data-price="vitalicia">R$ 249,90</span> <small>uma vez</small></p>
-      <ul><li>Todos os recursos</li><li>1 PC</li><li>Paga uma vez, usa para sempre</li></ul>
-      <button class="btn sec" type="button" data-buy="vitalicia">Comprar vitalícia</button></div>
+      <ul><li>Todos os recursos, 1 PC</li><li>Paga uma vez e nunca mais vence</li><li>Sai mais barato que o mensal a partir do <b data-calc="vital-mes">13º mês</b></li></ul>
+      <button class="btn sec" type="button" data-buy="vitalicia">Comprar vitalícia</button><p class="assure">7 dias de garantia · Pix pelo Mercado Pago</p></div>
   </div>
-  <div class="renew" id="renew">
+  <div class="trialcta"><p class="js-trial-plans">Ainda não testou? Baixe e use grátis por 7 dias, sem cartão e sem key.</p><a class="btn sec js-download" href="#comecar">Baixar e testar grátis</a></div>
+  <button class="renewlink" type="button" id="renew-open" aria-expanded="false" aria-controls="renew">Já tem uma key? Renovar</button>
+  <div class="renew" id="renew" hidden>
     <h3 id="renew-t">Já tem uma key? Renove sem trocar de key</h3>
     <p id="renew-p">Cole sua key, escolha um plano acima e pague o Pix. Os dias são somados na mesma key e o app atualiza sozinho.</p>
     <div class="rr"><input id="renew-key" placeholder="DLIVE-XXXXX-XXXXX-XXXXX-XXXXX" aria-label="Sua key" maxlength="40" autocomplete="off"><button class="btn sec" type="button" id="renew-clear" hidden>Comprar key nova</button></div>
@@ -357,6 +364,7 @@ footer nav a{color:var(--ink)}
       const t = days + (days === 1 ? " dia" : " dias");
       $$(".js-trial-note").forEach(p => p.textContent = "Teste grátis de " + t + " no seu PC. Windows 10 ou 11.");
       $$(".js-trial-step").forEach(p => p.textContent = 'Clique em "Testar grátis" e use tudo por ' + t + ", sem cartão e sem key.");
+      $$(".js-trial-plans").forEach(p => p.textContent = "Ainda não testou? Baixe e use grátis por " + t + ", sem cartão e sem key.");
     }
   }
 
@@ -381,14 +389,23 @@ footer nav a{color:var(--ink)}
   $("renew-key").addEventListener("input", renewUI);
   $("renew-key").addEventListener("blur", () => { const k = normKey($("renew-key").value); if (KEY_RE.test(k)) $("renew-key").value = k; renewUI(); });
   $("renew-clear").addEventListener("click", () => { $("renew-key").value = ""; renewUI(); });
-  { const m = location.hash.match(/^#renovar[=-](.+)$/i); if (m){ $("renew-key").value = normKey(decodeURIComponent(m[1])); renewUI(); setTimeout(() => document.getElementById("planos").scrollIntoView(), 200); } }
+  { const m = location.hash.match(/^#renovar[=-](.+)$/i); if (m){ openRenew(); $("renew-key").value = normKey(decodeURIComponent(m[1])); renewUI(); setTimeout(() => document.getElementById("planos").scrollIntoView(), 200); } }
   const dlg = $("pay");
   function show(id){ ["st-email","st-pix","st-ok"].forEach(s => $(s).hidden = s !== id); }
   function stop(){ clearTimeout(poll); poll = 0; }
 
+  function calc(p){
+    const m = p.mensal, a = p.anual, v = p.vitalicia;
+    const set = (k, t) => document.querySelectorAll(`[data-calc="${k}"]`).forEach(e => e.textContent = t);
+    if (m && a){ const eco = m * 12 - a; set("anual-mes", brl(a / 12)); set("anual-eco", brl(Math.max(0, eco))); set("anual-pct", Math.round(Math.max(0, eco) / (m * 12) * 100) + "%"); }
+    if (m && v){ set("vital-mes", Math.ceil(v / m + 1e-9) + "º mês"); }
+  }
   call({action: "plans"}).then(j => {
     for (const [k, v] of Object.entries(j.prices || {})) document.querySelectorAll(`[data-price="${k}"]`).forEach(e => e.textContent = brl(v));
+    calc(j.prices || {});
   }).catch(() => {});
+  function openRenew(){ $("renew").hidden = false; $("renew-open").hidden = true; $("renew-open").setAttribute("aria-expanded", "true"); }
+  $("renew-open").addEventListener("click", () => { openRenew(); $("renew-key").focus(); });
 
   document.querySelectorAll("[data-buy]").forEach(b => b.addEventListener("click", () => {
     plan = b.dataset.buy; order = null; stop();
