@@ -14,4 +14,4 @@ Publique o `DelayLive-Setup.exe` em **Releases** deste repositório. O link fixo
 sempre aponta para a versão mais nova. Cole esse link no painel, em "Link de download".
 
 ## Arquivo atual
-`DelayLive-Setup.exe` (v1.7.0) · SHA-256 `509a1271e943cd5726ce1ae2367ec66b725cfb0d8bcc90ee430bb38f104e9fc4`
+`DelayLive-Setup.exe` (v1.8.0) · SHA-256 `5c69bf4e9aea6be3886ac7a667ea611269bbe9411b8d3e30ede33e3948bb12c7`
