@@ -16,6 +16,7 @@
 <style>
 :root{color-scheme:dark;--bg:#100f16;--bg2:#17161f;--card:#1e1d28;--line:#2c2a3a;--ink:#f1f0f6;--mut:#a9a7bb;--acc:#9147ff;--acc2:#b98cff;--red:#ff4d5e;--ok:#3ecf8e}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0;letter-spacing:-.01em}
@@ -46,7 +47,7 @@ nav .btn{min-height:42px;padding:0 16px;font-size:15px}
 </style>
 <nav><div class="w">
   <a class="logo" href="#topo"><img src="favicon.png" alt="">DelayLive</a>
-  <div class="links"><a href="#como">Como funciona</a><a href="#recursos">Recursos</a><a href="#planos">Planos</a><a href="#comecar">Começar</a><a href="#perguntas">Perguntas</a></div>
+  <div class="links"><a href="#como">Como funciona</a><a href="#recursos">Recursos</a><a href="#planos">Planos</a><a href="#comecar">Começar</a><a href="#perguntas">Perguntas</a><a href="#suporte">Suporte</a></div>
   <a class="btn pri js-download" href="#comecar">Baixar grátis</a>
 </div></nav>
 
@@ -156,6 +157,9 @@ nav .btn{min-height:42px;padding:0 16px;font-size:15px}
 .plan ul{margin:6px 0 10px;padding-left:18px;color:var(--mut);font-size:15px}
 .plan .btn{margin-top:auto}
 .pixnote{margin-top:18px;color:var(--mut);font-size:15px}
+.guar{display:flex;gap:16px;align-items:flex-start;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.guar svg{flex:none;width:40px;height:40px;color:var(--ok)}.guar h3{font-size:19px;margin-bottom:6px}.guar p{color:var(--mut);font-size:15px}
+.lgpd{font-size:13px!important;margin-top:4px}
 .renew{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
 .renew.on{border-color:var(--ok);box-shadow:0 0 0 4px rgba(62,207,142,.12)}
 .renew h3{font-size:19px;margin-bottom:6px}.renew p{color:var(--mut);font-size:15px}
@@ -194,6 +198,11 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
     <div class="rr"><input id="renew-key" placeholder="DLIVE-XXXXX-XXXXX-XXXXX-XXXXX" aria-label="Sua key" maxlength="40" autocomplete="off"><button class="btn sec" type="button" id="renew-clear" hidden>Comprar key nova</button></div>
   </div>
   <p class="pixnote">Pagamento por Pix pelo Mercado Pago. A key aparece na tela assim que o Pix cai, normalmente em segundos.</p>
+  <div class="guar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+    <div><h3>Garantia de 7 dias</h3>
+    <p>Comprou e não gostou? Peça o reembolso em até 7 dias depois da compra, pelo e-mail ou pelo Discord, e devolvemos o valor pelo Pix. A key é cancelada quando o reembolso é feito. E antes de comprar você ainda pode usar o teste grátis.</p></div>
+  </div>
 </div></section>
 
 <dialog id="pay" aria-labelledby="pay-t"><div class="dl">
@@ -201,6 +210,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
     <h3 id="pay-t">Comprar <span id="pay-plan"></span></h3>
     <p>Digite seu e-mail. Ele fica registrado na sua compra, caso você precise recuperar a key.</p>
     <input id="pay-email" type="email" autocomplete="email" placeholder="seu@email.com" aria-label="E-mail">
+    <p class="lgpd">Usamos seu e-mail só para registrar a compra e falar com você sobre ela. O pagamento é processado pelo Mercado Pago. Veja a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e os <a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a>.</p>
     <div class="err" id="pay-err" role="alert"></div>
     <div class="row"><button class="btn sec" type="button" data-close>Cancelar</button><button class="btn pri" type="button" id="pay-go">Gerar Pix</button></div>
   </div>
@@ -246,6 +256,24 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
   <p class="req">Precisa de: Windows 10 ou 11 (64 bits), OBS Studio e internet para ativar. Funciona com H.264 (x264 ou NVENC) e áudio AAC.</p>
 </div></section>
 
+<!-- PROVA SOCIAL: quando tiver depoimentos REAIS, troque os textos abaixo e apague o atributo "hidden" da <section>.
+     Não invente depoimentos. Use prints ou falas reais, com permissão da pessoa. -->
+<style>
+.depo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+@media(max-width:860px){.depo{grid-template-columns:minmax(0,1fr)}}
+.depo figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.depo blockquote{margin:0 0 12px;font-size:16px}.depo figcaption{color:var(--mut);font-size:14px}
+</style>
+<section id="depoimentos" hidden><div class="w">
+  <p class="kick">Quem usa</p>
+  <h2>O que os streamers estão dizendo</h2>
+  <div class="depo">
+    <figure><blockquote>[INSERIR DEPOIMENTO REAL AQUI]</blockquote><figcaption>[NOME / CANAL DA PESSOA]</figcaption></figure>
+    <figure><blockquote>[INSERIR DEPOIMENTO REAL AQUI]</blockquote><figcaption>[NOME / CANAL DA PESSOA]</figcaption></figure>
+    <figure><blockquote>[INSERIR PRINT/DEPOIMENTO REAL AQUI]</blockquote><figcaption>[NOME / CANAL DA PESSOA]</figcaption></figure>
+  </div>
+</div></section>
+
 <style>
 #perguntas{background:var(--bg2)}
 .faq{margin-top:30px;max-width:860px}
@@ -267,17 +295,39 @@ details p{color:var(--mut);margin-top:10px}
     <details><summary>O que acontece quando o teste grátis acaba?</summary><p>O app pede uma key para continuar. Se o teste acabar com a live no ar, ela não cai: o bloqueio vale na próxima vez que você abrir o app.</p></details>
     <details><summary>Minha key funciona em mais de um PC?</summary><p>Cada key fica ativa em um PC. Se trocar de computador, fale com a gente que liberamos a key para o PC novo.</p></details>
     <details><summary>Precisa de internet o tempo todo?</summary><p>Só para ativar. Depois, o app funciona até 3 dias sem verificar a licença.</p></details>
+    <details><summary>Paguei o Pix e a key não apareceu. E agora?</summary><p>Normalmente ela aparece em segundos. Se fechou a página ou passou de alguns minutos, fale com a gente pelo e-mail ou pelo Discord com o e-mail usado na compra que enviamos sua key.</p></details>
+    <details><summary>Como funciona o reembolso?</summary><p>Você tem 7 dias depois da compra para pedir. Mande uma mensagem pelo e-mail ou pelo Discord com o e-mail da compra. Devolvemos o valor pelo Pix e a key é cancelada.</p></details>
+    <details><summary>Perdi minha key. Dá para recuperar?</summary><p>Sim. Fale com a gente com o e-mail usado na compra que enviamos a key de novo.</p></details>
+    <details><summary>Como falo com o suporte?</summary><p>Pelo e-mail <b>Oliveira_7b@live.com</b> ou pelo Discord <b>npz1n</b>.</p></details>
     <details><summary>O Windows mostrou "O Windows protegeu o computador". E agora?</summary><p>Isso aparece com programas novos que ainda não têm assinatura digital. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</p></details>
   </div>
 </div></section>
 
 <style>
-footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
-footer .w{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+#suporte .w{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+#suporte p.t{color:var(--mut);margin-top:10px;max-width:36em}
+.contacts{display:flex;flex-wrap:wrap;gap:12px}
+.contact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:220px}
+.contact small{display:block;color:var(--mut);font-size:13px}.contact b{font-size:17px;overflow-wrap:anywhere}
+footer{padding:36px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer .w{display:grid;gap:14px}
+footer nav{position:static;background:none;border:0;backdrop-filter:none;display:flex;flex-wrap:wrap;gap:18px}
+footer nav a{color:var(--ink)}
 </style>
+<section id="suporte"><div class="w">
+  <div><p class="kick">Suporte</p><h2>Ficou com dúvida? Fale com a gente</h2>
+  <p class="t">Ajuda para configurar, problemas com a key, pedido de reembolso ou qualquer outra coisa.</p></div>
+  <div class="contacts">
+    <a class="contact" href="mailto:Oliveira_7b@live.com" style="text-decoration:none"><small>E-mail</small><b>Oliveira_7b@live.com</b></a>
+    <div class="contact"><small>Discord</small><b>npz1n</b></div>
+  </div>
+</div></section>
+
 <footer><div class="w">
-  <span>© <span id="ano">2026</span> DelayLive</span>
-  <span>Twitch, YouTube, Kick, OBS e Stream Deck são marcas dos seus donos. O DelayLive não é afiliado a elas.</span>
+  <nav aria-label="Informações legais"><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="mailto:Oliveira_7b@live.com">Contato: Oliveira_7b@live.com</a></nav>
+  <!-- DADOS DO VENDEDOR: se quiser, coloque aqui seu nome ou nome fantasia e CPF/CNPJ. -->
+  <span>Ao enviar seu e-mail na compra, você concorda com o uso descrito na Política de Privacidade, conforme a LGPD (Lei 13.709/2018).</span>
+  <span>© <span id="ano">2026</span> DelayLive · Twitch, YouTube, Kick, OBS e Stream Deck são marcas dos seus donos. O DelayLive não é afiliado a elas.</span>
 </div></footer>
 
 <script>
