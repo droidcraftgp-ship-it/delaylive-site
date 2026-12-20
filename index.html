@@ -91,6 +91,11 @@ nav .btn{min-height:42px;padding:0 16px;font-size:15px}
 @media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr)}.hero{padding-top:40px}}
 @media(min-width:1500px){.w{max-width:1380px}}
 @media(min-width:1900px){.w{max-width:1480px}.hero .w{gap:64px}}
+/* telas muito largas (2K, ultrawide, 4K): o site cresce inteiro na mesma proporção, em vez de sobrar vazio dos lados */
+@media(min-width:2100px){body{zoom:1.18}}
+@media(min-width:2400px){body{zoom:1.32}}
+@media(min-width:3000px){body{zoom:1.6}}
+@media(min-width:3600px){body{zoom:2}}
 </style>
 <main id="principal">
 <header class="hero" id="topo"><div class="w">
