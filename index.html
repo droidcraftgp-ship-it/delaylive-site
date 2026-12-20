@@ -25,9 +25,9 @@
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0;letter-spacing:-.01em}
-h2{font-size:clamp(30px,4.6vw,46px)}h3{font-size:21px}
+h2{font-size:clamp(30px,4.4vw,52px)}h3{font-size:21px}
 p{margin:0}a{color:inherit}
-.w{max-width:1200px;margin:0 auto;padding:0 20px}
+.w{max-width:1280px;margin:0 auto;padding:0 24px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;font-weight:600;text-decoration:none;border:0;font-size:17px;cursor:pointer}
 .btn.pri{background:var(--acc);color:#fff}.btn.pri:hover{background:#a466ff}
 .btn.sec{background:transparent;color:var(--ink);border:1.5px solid #4a4760}.btn.sec:hover{border-color:var(--acc2)}
@@ -60,14 +60,16 @@ nav .btn{min-height:42px;padding:0 16px;font-size:15px}
 <style>
 .hero{background:radial-gradient(1200px 600px at 75% 10%,#3a1d73 0,transparent 60%),var(--bg);padding:64px 0 72px}
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center}
-.hero h1{font-size:clamp(38px,6vw,64px)}
+.hero h1{font-size:clamp(38px,5.4vw,74px)}
 .hero h1 em{font-style:normal;color:var(--acc2)}
-.hero .lead{color:var(--mut);font-size:19px;margin:20px 0 28px;max-width:34em}
+.hero .lead{color:var(--mut);font-size:clamp(17px,1.35vw,22px);margin:20px 0 28px;max-width:34em}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .note{color:var(--mut);font-size:14px;margin-top:14px}
 .shot{border-radius:16px;overflow:hidden;border:1px solid #3a3550;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 6px rgba(145,71,255,.12)}
 .shot img{display:block;width:100%;height:auto}
 @media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr)}.hero{padding-top:40px}}
+@media(min-width:1500px){.w{max-width:1380px}}
+@media(min-width:1900px){.w{max-width:1480px}.hero .w{gap:64px}}
 </style>
 <main id="principal">
 <header class="hero" id="topo"><div class="w">
@@ -168,6 +170,9 @@ nav .btn{min-height:42px;padding:0 16px;font-size:15px}
 .tag.promo{background:var(--ok);color:#06231a}
 .price .was{color:var(--mut);text-decoration:line-through;font-size:22px;font-family:Inter;font-weight:600;margin-right:8px}
 .promoline{color:var(--ok);font-weight:600;font-size:14px;margin:2px 0 0}
+.cuplabel{display:block;color:var(--mut);font-size:13px;margin:4px 0 4px}
+.cupomfield{display:flex;gap:8px}.cupomfield input{margin:0}.cupomfield .btn{width:auto;padding:0 16px;min-height:44px}
+.cupmsg{font-size:14px;font-weight:600;margin:8px 0 0}.cupmsg.ok{color:var(--ok)}.cupmsg.no{color:var(--mut)}
 .trialcta{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border:1px dashed #4a4760;border-radius:16px;padding:16px 20px}
 .trialcta p{color:var(--ink);font-weight:500}.trialcta .btn{min-height:44px}
 .renewlink{margin-top:18px;background:none;border:0;color:var(--acc2);font:600 15px Inter,sans-serif;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
@@ -228,6 +233,9 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
     <p>Digite seu e-mail. Ele fica registrado na sua compra, caso você precise recuperar a key.</p>
     <input id="pay-email" type="email" autocomplete="email" placeholder="seu@email.com" aria-label="E-mail">
     <p class="lgpd">Usamos seu e-mail só para registrar a compra e falar com você sobre ela. O pagamento é processado pelo Mercado Pago. Veja a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e os <a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a>.</p>
+    <label class="cuplabel" for="pay-cupom">Cupom (opcional)</label>
+    <div class="cupomfield"><input id="pay-cupom" placeholder="CODIGO" autocomplete="off" maxlength="30" style="text-transform:uppercase"><button class="btn sec" type="button" id="pay-cupom-go">Aplicar</button></div>
+    <p class="cupmsg" id="pay-cupom-msg" hidden></p>
     <div class="err" id="pay-err" role="alert"></div>
     <div class="row"><button class="btn sec" type="button" data-close>Cancelar</button><button class="btn pri" type="button" id="pay-go">Gerar Pix</button></div>
   </div>
@@ -392,6 +400,7 @@ footer nav a{color:var(--ink)}
   $("renew-key").addEventListener("input", renewUI);
   $("renew-key").addEventListener("blur", () => { const k = normKey($("renew-key").value); if (KEY_RE.test(k)) $("renew-key").value = k; renewUI(); });
   $("renew-clear").addEventListener("click", () => { $("renew-key").value = ""; renewUI(); });
+  { const cm = (location.search.match(/[?&]cupom=([^&]+)/i) || location.hash.match(/[#&]cupom[=-]([^&]+)/i)); if (cm){ const v = decodeURIComponent(cm[1]).toUpperCase().slice(0,30); const f = $("pay-cupom"); if (f) f.value = v; } }
   { const m = location.hash.match(/^#renovar[=-](.+)$/i); if (m){ openRenew(); $("renew-key").value = normKey(decodeURIComponent(m[1])); renewUI(); setTimeout(() => document.getElementById("planos").scrollIntoView(), 200); } }
   const dlg = $("pay");
   function show(id){ ["st-email","st-pix","st-ok"].forEach(s => $(s).hidden = s !== id); }
@@ -426,10 +435,27 @@ footer nav a{color:var(--ink)}
   function openRenew(){ $("renew").hidden = false; $("renew-open").hidden = true; $("renew-open").setAttribute("aria-expanded", "true"); }
   $("renew-open").addEventListener("click", () => { openRenew(); $("renew-key").focus(); });
 
+  let coupon = "";
+  const cupMsg = (t, ok) => { const el = $("pay-cupom-msg"); if (!t){ el.hidden = true; return; } el.hidden = false; el.textContent = t; el.className = "cupmsg " + (ok ? "ok" : "no"); };
+  async function applyCoupon(){
+    const code = ($("pay-cupom").value || "").trim().toUpperCase();
+    coupon = "";
+    if (!code){ cupMsg("", false); return; }
+    if (renewKey()){ cupMsg("Cupom não vale para renovação.", false); return; }
+    try {
+      const r = await call({action: "coupon", plan, coupon: code, email: $("pay-email").value.trim()});
+      if (r.applies){ coupon = code; cupMsg((r.msg || "Cupom aplicado") + " · fica " + brl(r.price), true); }
+      else cupMsg(r.msg || "Cupom não aplicado.", false);
+    } catch(e){ cupMsg(e.message, false); }
+  }
+  $("pay-cupom-go").addEventListener("click", applyCoupon);
+  $("pay-cupom").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); applyCoupon(); } });
   document.querySelectorAll("[data-buy]").forEach(b => b.addEventListener("click", () => {
     plan = b.dataset.buy; order = null; stop();
     $("pay-plan").textContent = (renewKey() ? "renovação " : "") + LABEL[plan]; $("pay-err").textContent = "";
+    coupon = ""; cupMsg("", false);
     show("st-email"); dlg.showModal(); $("pay-email").focus();
+    if ($("pay-cupom").value.trim()) applyCoupon();
   }));
   dlg.addEventListener("click", e => { if (e.target.closest("[data-close]")) { dlg.close(); } });
   dlg.addEventListener("close", stop);
@@ -440,7 +466,9 @@ footer nav a{color:var(--ink)}
     $("pay-go").disabled = true; $("pay-go").textContent = "Gerando…"; $("pay-err").textContent = "";
     try {
       const rk = renewKey();
-      order = await call(rk ? {action: "create", plan, email, renew_key: rk} : {action: "create", plan, email});
+      const req = rk ? {action: "create", plan, email, renew_key: rk} : {action: "create", plan, email};
+      if (coupon && !rk) req.coupon = coupon;
+      order = await call(req);
       $("pix-amount").textContent = brl(order.amount);
       $("pix-code").value = order.qr_code;
       if (order.qr_code_base64) $("pix-img").src = "data:image/png;base64," + order.qr_code_base64; else $("pix-img").hidden = true;
