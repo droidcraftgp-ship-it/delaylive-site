@@ -1,0 +1,13 @@
+{
+  "name": "DelayLive",
+  "short_name": "DelayLive",
+  "description": "Delay variável para lives no OBS, sem travar.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#100f16",
+  "theme_color": "#100f16",
+  "icons": [
+    {"src": "icon-192.png", "type": "image/png", "sizes": "192x192"},
+    {"src": "icon-512.png", "type": "image/png", "sizes": "512x512"}
+  ]
+}
