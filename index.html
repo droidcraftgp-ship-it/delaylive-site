@@ -156,6 +156,11 @@ nav .btn{min-height:42px;padding:0 16px;font-size:15px}
 .plan ul{margin:6px 0 10px;padding-left:18px;color:var(--mut);font-size:15px}
 .plan .btn{margin-top:auto}
 .pixnote{margin-top:18px;color:var(--mut);font-size:15px}
+.renew{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.renew.on{border-color:var(--ok);box-shadow:0 0 0 4px rgba(62,207,142,.12)}
+.renew h3{font-size:19px;margin-bottom:6px}.renew p{color:var(--mut);font-size:15px}
+.renew .rr{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.renew input{flex:1 1 260px;min-height:48px;border-radius:10px;border:1px solid #4a4760;background:var(--bg);color:var(--ink);padding:0 12px;font:15px ui-monospace,monospace;text-transform:uppercase}
 dialog{border:1px solid #3a3550;border-radius:18px;background:var(--card);color:var(--ink);padding:0;width:min(440px,94vw)}
 dialog::backdrop{background:rgba(0,0,0,.65)}
 .dl{padding:24px}.dl h3{margin-bottom:8px}.dl p{color:var(--mut);font-size:15px}
@@ -183,6 +188,11 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
       <ul><li>Todos os recursos</li><li>1 PC</li><li>Paga uma vez, usa para sempre</li></ul>
       <button class="btn sec" type="button" data-buy="vitalicia">Comprar vitalícia</button></div>
   </div>
+  <div class="renew" id="renew">
+    <h3 id="renew-t">Já tem uma key? Renove sem trocar de key</h3>
+    <p id="renew-p">Cole sua key, escolha um plano acima e pague o Pix. Os dias são somados na mesma key e o app atualiza sozinho.</p>
+    <div class="rr"><input id="renew-key" placeholder="DLIVE-XXXXX-XXXXX-XXXXX-XXXXX" aria-label="Sua key" maxlength="40" autocomplete="off"><button class="btn sec" type="button" id="renew-clear" hidden>Comprar key nova</button></div>
+  </div>
   <p class="pixnote">Pagamento por Pix pelo Mercado Pago. A key aparece na tela assim que o Pix cai, normalmente em segundos.</p>
 </div></section>
 
@@ -203,11 +213,11 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
     <p class="wait" style="margin-top:14px"><span class="dot"></span><span id="pix-wait">Aguardando o pagamento…</span></p>
   </div>
   <div id="st-ok" hidden>
-    <h3>Pagamento confirmado!</h3>
-    <p>Sua key do DelayLive (<span id="ok-plan"></span>):</p>
+    <h3 id="ok-t">Pagamento confirmado!</h3>
+    <p id="ok-p">Sua key do DelayLive (<span id="ok-plan"></span>):</p>
     <div class="keybox" id="ok-key"></div>
     <div class="row"><button class="btn pri" type="button" id="ok-copy">Copiar key</button></div>
-    <p style="margin-top:14px">Abra o DelayLive, cole a key e clique em <b>Ativar</b>. Guarde a key: tire um print ou salve num lugar seguro.</p>
+    <p style="margin-top:14px" id="ok-help">Abra o DelayLive, cole a key e clique em <b>Ativar</b>. Guarde a key: tire um print ou salve num lugar seguro.</p>
     <div class="row" style="margin-top:12px"><a class="btn sec js-download" href="#comecar">Baixar o DelayLive</a></div>
   </div>
 </div></dialog>
@@ -300,6 +310,20 @@ footer .w{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;ali
     .then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "Erro ao falar com o pagamento."); return j; });
   const LABEL = {mensal: "mensal (30 dias)", anual: "anual (1 ano)", vitalicia: "vitalícia"};
   let plan = "", order = null, poll = 0;
+  const KEY_RE = /^DLIVE(-[A-Z0-9]{5}){4}$/;
+  const normKey = v => { const k = v.toUpperCase().replace(/[^A-Z0-9]/g, ""); return k.startsWith("DLIVE") && k.length === 25 ? "DLIVE-" + k.slice(5).match(/.{5}/g).join("-") : v.trim().toUpperCase(); };
+  const renewKey = () => { const k = normKey($("renew-key").value); return KEY_RE.test(k) ? k : ""; };
+  function renewUI(){
+    const k = renewKey();
+    $("renew").classList.toggle("on", !!k); $("renew-clear").hidden = !k;
+    $("renew-t").textContent = k ? "Renovando a key " + k : "Já tem uma key? Renove sem trocar de key";
+    $("renew-p").textContent = k ? "Escolha o plano acima. Os dias são somados nesta key, e se escolher vitalícia ela nunca mais vence." : "Cole sua key, escolha um plano acima e pague o Pix. Os dias são somados na mesma key e o app atualiza sozinho.";
+    document.querySelectorAll("[data-buy]").forEach(b => { const n = {mensal:"mensal",anual:"anual",vitalicia:"vitalícia"}[b.dataset.buy]; b.textContent = (k ? (b.dataset.buy === "vitalicia" ? "Virar " : "Renovar ") : "Comprar ") + n; });
+  }
+  $("renew-key").addEventListener("input", renewUI);
+  $("renew-key").addEventListener("blur", () => { const k = normKey($("renew-key").value); if (KEY_RE.test(k)) $("renew-key").value = k; renewUI(); });
+  $("renew-clear").addEventListener("click", () => { $("renew-key").value = ""; renewUI(); });
+  { const m = location.hash.match(/^#renovar[=-](.+)$/i); if (m){ $("renew-key").value = normKey(decodeURIComponent(m[1])); renewUI(); setTimeout(() => document.getElementById("planos").scrollIntoView(), 200); } }
   const dlg = $("pay");
   function show(id){ ["st-email","st-pix","st-ok"].forEach(s => $(s).hidden = s !== id); }
   function stop(){ clearTimeout(poll); poll = 0; }
@@ -310,7 +334,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;ali
 
   document.querySelectorAll("[data-buy]").forEach(b => b.addEventListener("click", () => {
     plan = b.dataset.buy; order = null; stop();
-    $("pay-plan").textContent = LABEL[plan]; $("pay-err").textContent = "";
+    $("pay-plan").textContent = (renewKey() ? "renovação " : "") + LABEL[plan]; $("pay-err").textContent = "";
     show("st-email"); dlg.showModal(); $("pay-email").focus();
   }));
   dlg.addEventListener("click", e => { if (e.target.closest("[data-close]")) { dlg.close(); } });
@@ -321,7 +345,8 @@ footer .w{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;ali
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $("pay-err").textContent = "Digite um e-mail válido."; return; }
     $("pay-go").disabled = true; $("pay-go").textContent = "Gerando…"; $("pay-err").textContent = "";
     try {
-      order = await call({action: "create", plan, email});
+      const rk = renewKey();
+      order = await call(rk ? {action: "create", plan, email, renew_key: rk} : {action: "create", plan, email});
       $("pix-amount").textContent = brl(order.amount);
       $("pix-code").value = order.qr_code;
       if (order.qr_code_base64) $("pix-img").src = "data:image/png;base64," + order.qr_code_base64; else $("pix-img").hidden = true;
@@ -336,6 +361,14 @@ footer .w{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;ali
       const s = await call({action: "status", order_id: order.order_id, token: order.token});
       if (s.status === "paid") {
         $("ok-key").textContent = s.key; $("ok-plan").textContent = LABEL[s.plan] || s.label || "";
+        if (s.renewed) {
+          $("ok-t").textContent = "Key renovada!";
+          const until = s.kind === "lifetime" ? "Agora ela é vitalícia e nunca vence."
+            : s.expires_at ? "Agora ela vale até " + new Date(s.expires_at).toLocaleDateString("pt-BR") + "."
+            : "Ela agora tem " + s.days + " dias, contados a partir da ativação.";
+          $("ok-p").textContent = until;
+          $("ok-help").textContent = "Não precisa fazer nada: o DelayLive atualiza sozinho em até 1 minuto. Se ele estiver fechado, a renovação aparece quando abrir.";
+        }
         show("st-ok"); return;
       }
       if (s.status === "expired" || s.status === "cancelled") { $("pix-wait").textContent = "Este Pix expirou. Feche e gere outro."; return; }
