@@ -46,7 +46,7 @@ nav .btn{min-height:42px;padding:0 16px;font-size:15px}
 </style>
 <nav><div class="w">
   <a class="logo" href="#topo"><img src="favicon.png" alt="">DelayLive</a>
-  <div class="links"><a href="#como">Como funciona</a><a href="#recursos">Recursos</a><a href="#comecar">Começar</a><a href="#perguntas">Perguntas</a></div>
+  <div class="links"><a href="#como">Como funciona</a><a href="#recursos">Recursos</a><a href="#planos">Planos</a><a href="#comecar">Começar</a><a href="#perguntas">Perguntas</a></div>
   <a class="btn pri js-download" href="#comecar">Baixar grátis</a>
 </div></nav>
 
@@ -69,7 +69,7 @@ nav .btn{min-height:42px;padding:0 16px;font-size:15px}
     <p class="lead">O DelayLive fica entre o OBS e as plataformas. Aumentou o delay? A live volta no tempo e retransmite o trecho, sem rodinha girando. Diminuiu? Ela pula para frente.</p>
     <div class="cta">
       <a class="btn pri js-download" href="#comecar">Baixar e testar grátis</a>
-      <a class="btn sec js-buy" href="#comecar">Comprar key</a>
+      <a class="btn sec" href="#planos">Ver planos</a>
     </div>
     <p class="note js-trial-note">Teste grátis no seu PC. Windows 10 ou 11.</p>
   </div>
@@ -146,6 +146,73 @@ nav .btn{min-height:42px;padding:0 16px;font-size:15px}
 </div></section>
 
 <style>
+#planos{background:var(--bg2)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+@media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.plan.best{border-color:var(--acc);box-shadow:0 0 0 4px rgba(145,71,255,.15)}
+.plan .tag{align-self:flex-start;background:var(--acc);color:#fff;font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px}
+.plan h3{font-size:22px}.plan .price{font-family:Archivo;font-size:40px;line-height:1}.plan .price small{font-size:16px;color:var(--mut);font-family:Inter}
+.plan ul{margin:6px 0 10px;padding-left:18px;color:var(--mut);font-size:15px}
+.plan .btn{margin-top:auto}
+.pixnote{margin-top:18px;color:var(--mut);font-size:15px}
+dialog{border:1px solid #3a3550;border-radius:18px;background:var(--card);color:var(--ink);padding:0;width:min(440px,94vw)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.dl{padding:24px}.dl h3{margin-bottom:8px}.dl p{color:var(--mut);font-size:15px}
+.dl input{width:100%;min-height:48px;border-radius:10px;border:1px solid #4a4760;background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px;margin:12px 0}
+.dl .row{display:flex;gap:10px;margin-top:6px}.dl .row .btn{flex:1}
+.qr{display:block;width:220px;height:220px;margin:14px auto;background:#fff;border-radius:12px;padding:8px}
+.code{width:100%;font:13px/1.4 ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--ink);resize:none;height:76px}
+.keybox{font:600 18px ui-monospace,monospace;text-align:center;background:var(--bg);border:1.5px dashed var(--acc2);border-radius:12px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
+.err{color:#ff8a95;font-size:15px;min-height:1.2em;margin-top:6px}
+.wait{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:15px;justify-content:center}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ok);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+</style>
+<section id="planos"><div class="w">
+  <p class="kick">Planos</p>
+  <h2>Pague com Pix e receba a key na hora</h2>
+  <div class="plans">
+    <div class="plan"><h3>Mensal</h3><p class="price"><span data-price="mensal">R$ 19,90</span> <small>/ 30 dias</small></p>
+      <ul><li>Todos os recursos</li><li>1 PC</li><li>Ideal para experimentar</li></ul>
+      <button class="btn sec" type="button" data-buy="mensal">Comprar mensal</button></div>
+    <div class="plan best"><span class="tag">Mais escolhido</span><h3>Anual</h3><p class="price"><span data-price="anual">R$ 149,90</span> <small>/ 1 ano</small></p>
+      <ul><li>Todos os recursos</li><li>1 PC</li><li>Sai bem mais barato que o mensal</li></ul>
+      <button class="btn pri" type="button" data-buy="anual">Comprar anual</button></div>
+    <div class="plan"><h3>Vitalícia</h3><p class="price"><span data-price="vitalicia">R$ 249,90</span> <small>uma vez</small></p>
+      <ul><li>Todos os recursos</li><li>1 PC</li><li>Paga uma vez, usa para sempre</li></ul>
+      <button class="btn sec" type="button" data-buy="vitalicia">Comprar vitalícia</button></div>
+  </div>
+  <p class="pixnote">Pagamento por Pix pelo Mercado Pago. A key aparece na tela assim que o Pix cai, normalmente em segundos.</p>
+</div></section>
+
+<dialog id="pay" aria-labelledby="pay-t"><div class="dl">
+  <div id="st-email">
+    <h3 id="pay-t">Comprar <span id="pay-plan"></span></h3>
+    <p>Digite seu e-mail. Ele fica registrado na sua compra, caso você precise recuperar a key.</p>
+    <input id="pay-email" type="email" autocomplete="email" placeholder="seu@email.com" aria-label="E-mail">
+    <div class="err" id="pay-err" role="alert"></div>
+    <div class="row"><button class="btn sec" type="button" data-close>Cancelar</button><button class="btn pri" type="button" id="pay-go">Gerar Pix</button></div>
+  </div>
+  <div id="st-pix" hidden>
+    <h3>Pague <span id="pix-amount"></span> no Pix</h3>
+    <p>Abra o app do seu banco e escaneie o QR Code, ou use o Pix copia e cola.</p>
+    <img class="qr" id="pix-img" alt="QR Code do Pix">
+    <textarea class="code" id="pix-code" readonly aria-label="Pix copia e cola"></textarea>
+    <div class="row"><button class="btn sec" type="button" id="pix-copy">Copiar código</button></div>
+    <p class="wait" style="margin-top:14px"><span class="dot"></span><span id="pix-wait">Aguardando o pagamento…</span></p>
+  </div>
+  <div id="st-ok" hidden>
+    <h3>Pagamento confirmado!</h3>
+    <p>Sua key do DelayLive (<span id="ok-plan"></span>):</p>
+    <div class="keybox" id="ok-key"></div>
+    <div class="row"><button class="btn pri" type="button" id="ok-copy">Copiar key</button></div>
+    <p style="margin-top:14px">Abra o DelayLive, cole a key e clique em <b>Ativar</b>. Guarde a key: tire um print ou salve num lugar seguro.</p>
+    <div class="row" style="margin-top:12px"><a class="btn sec js-download" href="#comecar">Baixar o DelayLive</a></div>
+  </div>
+</div></dialog>
+
+<style>
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px;counter-reset:s}
 @media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
 .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative}
@@ -164,7 +231,7 @@ nav .btn{min-height:42px;padding:0 16px;font-size:15px}
   </div>
   <div class="final">
     <a class="btn pri js-download" href="#comecar">Baixar o DelayLive</a>
-    <a class="btn sec js-buy" href="#comecar">Comprar key</a>
+    <a class="btn sec" href="#planos">Ver planos</a>
   </div>
   <p class="req">Precisa de: Windows 10 ou 11 (64 bits), OBS Studio e internet para ativar. Funciona com H.264 (x264 ou NVENC) e áudio AAC.</p>
 </div></section>
@@ -217,16 +284,71 @@ footer .w{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;ali
       if (dl){ a.href = dl; a.removeAttribute("aria-disabled"); a.rel = "noopener"; }
       else { a.textContent = "Download em breve"; a.setAttribute("aria-disabled", "true"); }
     });
-    $$(".js-buy").forEach(a => {
-      if (buy){ a.href = buy; a.target = "_blank"; a.rel = "noopener"; a.textContent = info.buy_label || "Comprar key"; }
-      else a.hidden = true;
-    });
+    void buy;
     if (days > 0){
       const t = days + (days === 1 ? " dia" : " dias");
       $$(".js-trial-note").forEach(p => p.textContent = "Teste grátis de " + t + " no seu PC. Windows 10 ou 11.");
       $$(".js-trial-step").forEach(p => p.textContent = 'Clique em "Testar grátis" e use tudo por ' + t + ", sem cartão e sem key.");
     }
   }
+
+  // ---------- compra por Pix
+  const PAY = "https://lckwlsyriqwofursyjzq.supabase.co/functions/v1/delaylive-checkout";
+  const $ = id => document.getElementById(id);
+  const brl = v => "R$ " + Number(v).toFixed(2).replace(".", ",");
+  const call = body => fetch(PAY, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)})
+    .then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "Erro ao falar com o pagamento."); return j; });
+  const LABEL = {mensal: "mensal (30 dias)", anual: "anual (1 ano)", vitalicia: "vitalícia"};
+  let plan = "", order = null, poll = 0;
+  const dlg = $("pay");
+  function show(id){ ["st-email","st-pix","st-ok"].forEach(s => $(s).hidden = s !== id); }
+  function stop(){ clearTimeout(poll); poll = 0; }
+
+  call({action: "plans"}).then(j => {
+    for (const [k, v] of Object.entries(j.prices || {})) document.querySelectorAll(`[data-price="${k}"]`).forEach(e => e.textContent = brl(v));
+  }).catch(() => {});
+
+  document.querySelectorAll("[data-buy]").forEach(b => b.addEventListener("click", () => {
+    plan = b.dataset.buy; order = null; stop();
+    $("pay-plan").textContent = LABEL[plan]; $("pay-err").textContent = "";
+    show("st-email"); dlg.showModal(); $("pay-email").focus();
+  }));
+  dlg.addEventListener("click", e => { if (e.target.closest("[data-close]")) { dlg.close(); } });
+  dlg.addEventListener("close", stop);
+
+  $("pay-go").addEventListener("click", async () => {
+    const email = $("pay-email").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $("pay-err").textContent = "Digite um e-mail válido."; return; }
+    $("pay-go").disabled = true; $("pay-go").textContent = "Gerando…"; $("pay-err").textContent = "";
+    try {
+      order = await call({action: "create", plan, email});
+      $("pix-amount").textContent = brl(order.amount);
+      $("pix-code").value = order.qr_code;
+      if (order.qr_code_base64) $("pix-img").src = "data:image/png;base64," + order.qr_code_base64; else $("pix-img").hidden = true;
+      show("st-pix"); check();
+    } catch (e) { $("pay-err").textContent = e.message; }
+    finally { $("pay-go").disabled = false; $("pay-go").textContent = "Gerar Pix"; }
+  });
+
+  async function check(){
+    if (!order || !dlg.open) return;
+    try {
+      const s = await call({action: "status", order_id: order.order_id, token: order.token});
+      if (s.status === "paid") {
+        $("ok-key").textContent = s.key; $("ok-plan").textContent = LABEL[s.plan] || s.label || "";
+        show("st-ok"); return;
+      }
+      if (s.status === "expired" || s.status === "cancelled") { $("pix-wait").textContent = "Este Pix expirou. Feche e gere outro."; return; }
+    } catch (_) { /* tenta de novo */ }
+    poll = setTimeout(check, 4000);
+  }
+  async function copy(text, btn){
+    try { await navigator.clipboard.writeText(text); const t = btn.textContent; btn.textContent = "Copiado!"; setTimeout(() => btn.textContent = t, 1600); }
+    catch { btn.textContent = "Selecione e copie"; }
+  }
+  $("pix-copy").addEventListener("click", e => copy($("pix-code").value, e.currentTarget));
+  $("ok-copy").addEventListener("click", e => copy($("ok-key").textContent, e.currentTarget));
+  if (location.hash.startsWith("#comprar-")) { const b = document.querySelector(`[data-buy="${location.hash.slice(9)}"]`); if (b) setTimeout(() => b.click(), 300); }
 
   fetch(API, {method: "POST", headers: {"Content-Type": "application/json"},
               body: JSON.stringify({action: "info", machine_id: "site", nonce: String(Date.now())})})
