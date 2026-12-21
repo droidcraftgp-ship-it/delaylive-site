@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /DelayLive-Setup.exe
 
-Sitemap: https://delaylive.onrender.com/sitemap.xml
+Sitemap: https://delaylive.com.br/sitemap.xml
