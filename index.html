@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lh+GHGIm021PtXLVpUTekf9a6kDTYls2ONP7zZ3FohM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://lckwlsyriqwofursyjzq.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EtLKmbjuJ6/4CGGXdD0pFkho9jeQLqX9h2lMPb5v9w0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://lckwlsyriqwofursyjzq.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DelayLive — delay na live que muda na hora</title>
@@ -74,7 +74,7 @@ nav .btn{min-height:42px;padding:0 16px;font-size:15px}
 </style>
 <nav><div class="w">
   <a class="logo" href="#topo"><img src="favicon.png" alt="">DelayLive</a>
-  <div class="links"><a href="#como">Como funciona</a><a href="#recursos">Recursos</a><a href="#planos">Planos</a><a href="#comecar">Começar</a><a href="#perguntas">Perguntas</a><a href="#suporte">Suporte</a></div>
+  <div class="links"><a href="#como">Como funciona</a><a href="#recursos">Recursos</a><a href="#planos">Planos</a><a href="#comecar">Começar</a><a href="#perguntas">Perguntas</a><a href="ajuda.html">Ajuda</a><a href="parceiros.html">Parceiros</a></div>
   <a class="btn pri js-download" href="#comecar">Baixar grátis</a>
 </div></nav>
 
@@ -351,11 +351,31 @@ details p{color:var(--mut);margin-top:10px}
     <details><summary>O que acontece quando o teste grátis acaba?</summary><p>O app pede uma key para continuar. Se o teste acabar com a live no ar, ela não cai: o bloqueio vale na próxima vez que você abrir o app.</p></details>
     <details><summary>Minha key funciona em mais de um PC?</summary><p>Cada key fica ativa em um PC. Se trocar de computador, fale com a gente que liberamos a key para o PC novo.</p></details>
     <details><summary>Precisa de internet o tempo todo?</summary><p>Só para ativar. Depois, o app funciona até 3 dias sem verificar a licença.</p></details>
-    <details><summary>Paguei o Pix e a key não apareceu. E agora?</summary><p>Normalmente ela aparece em segundos. Se fechou a página ou passou de alguns minutos, fale com a gente pelo e-mail ou pelo Discord com o e-mail usado na compra que enviamos sua key.</p></details>
+    <details><summary>Paguei o Pix e a key não apareceu. E agora?</summary><p>Normalmente ela aparece em segundos na tela e também chega no seu e-mail. Se fechou a página, use <a href="#recuperar">Recuperar minha key</a> com o e-mail da compra. Ainda com problema? Fale com a gente pelo e-mail ou pelo Discord.</p></details>
     <details><summary>Como funciona o reembolso?</summary><p>Você tem 7 dias depois da compra para pedir. Mande uma mensagem pelo e-mail ou pelo Discord com o e-mail da compra. Devolvemos o valor pelo Pix e a key é cancelada.</p></details>
-    <details><summary>Perdi minha key. Dá para recuperar?</summary><p>Sim. Fale com a gente com o e-mail usado na compra que enviamos a key de novo.</p></details>
+    <details><summary>Perdi minha key. Dá para recuperar?</summary><p>Sim. Em <a href="#recuperar">Recuperar minha key</a>, digite o e-mail usado na compra e ela chega de novo no seu e-mail.</p></details>
     <details><summary>Como falo com o suporte?</summary><p>Pelo e-mail <b>Oliveira_7b@live.com</b> ou pelo Discord <b>npz1n</b>.</p></details>
     <details><summary>O Windows mostrou "O Windows protegeu o computador". E agora?</summary><p>Isso aparece com programas novos que ainda não têm assinatura digital. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</p></details>
+  </div>
+  <p style="margin-top:18px"><a href="ajuda.html">Ver a central de ajuda completa →</a></p>
+</div></section>
+
+<style>
+#recuperar .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;max-width:640px}
+#recuperar form{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#recuperar input{flex:1 1 260px;min-height:50px;border-radius:12px;border:1px solid #4a4760;background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px}
+#rec-msg{margin-top:12px;color:var(--mut)}#rec-msg.ok{color:#3ecf8e}#rec-msg.err{color:#ff8a8a}
+</style>
+<section id="recuperar"><div class="w">
+  <div class="box">
+    <p class="kick">Recuperar key</p>
+    <h2 style="font-size:clamp(24px,3vw,32px)">Perdeu sua key?</h2>
+    <p style="color:var(--mut);margin-top:8px">Digite o e-mail usado na compra. Se existir uma compra com ele, a key chega no seu e-mail em alguns minutos.</p>
+    <form id="rec-form" novalidate>
+      <input id="rec-email" type="email" placeholder="seu@email.com" autocomplete="email" maxlength="120" required aria-label="E-mail da compra">
+      <button class="btn pri" type="submit" id="rec-go">Enviar minha key</button>
+    </form>
+    <p id="rec-msg" role="status" aria-live="polite"></p>
   </div>
 </div></section>
 
@@ -381,7 +401,7 @@ footer nav a{color:var(--ink)}
 
 </main>
 <footer><div class="w">
-  <nav aria-label="Informações legais"><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="mailto:Oliveira_7b@live.com">Contato: Oliveira_7b@live.com</a></nav>
+  <nav aria-label="Informações legais"><a href="ajuda.html">Central de ajuda</a><a href="parceiros.html">Seja parceiro</a><a href="#recuperar">Recuperar key</a><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="mailto:Oliveira_7b@live.com">Contato: Oliveira_7b@live.com</a></nav>
   <!-- DADOS DO VENDEDOR: se quiser, coloque aqui seu nome ou nome fantasia e CPF/CNPJ. -->
   <span>Ao enviar seu e-mail na compra, você concorda com o uso descrito na Política de Privacidade, conforme a LGPD (Lei 13.709/2018).</span>
   <span>© <span id="ano">2026</span> DelayLive · Twitch, YouTube, Kick, OBS e Stream Deck são marcas dos seus donos. O DelayLive não é afiliado a elas.</span>
@@ -535,6 +555,17 @@ if (window.top !== window.self) { document.documentElement.style.display = "none
   }
   $("pix-copy").addEventListener("click", e => copy($("pix-code").value, e.currentTarget));
   $("ok-copy").addEventListener("click", e => copy($("ok-key").textContent, e.currentTarget));
+  // ---------- recuperar key por e-mail
+  $("rec-form").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const m = $("rec-msg"), b = $("rec-go"), email = $("rec-email").value.trim();
+    m.className = "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { m.className = "err"; m.textContent = "Digite um e-mail válido."; return; }
+    b.disabled = true; m.textContent = "Enviando...";
+    try { const j = await call({action: "recover", email}); m.className = "ok"; m.textContent = j.msg || "Pronto! Confira seu e-mail."; }
+    catch (e) { m.className = "err"; m.textContent = e.message; }
+    finally { b.disabled = false; }
+  });
   if (location.hash.startsWith("#comprar-")) { const b = document.querySelector(`[data-buy="${location.hash.slice(9)}"]`); if (b) setTimeout(() => b.click(), 300); }
 
   fetch(API, {method: "POST", headers: {"Content-Type": "application/json"},

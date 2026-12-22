@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central de ajuda — DelayLive</title>
+<meta name="description" content="Como instalar, ativar e configurar o DelayLive no OBS, Twitch, YouTube e Kick. Soluções para os problemas mais comuns.">
+<link rel="canonical" href="https://delaylive.com.br/ajuda.html">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+:root{color-scheme:dark;--bg:#100f16;--card:#18171f;--ink:#f1f0f6;--mut:#a9a7bb;--acc:#9147ff;--acc2:#b98cff;--line:#2c2a3a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 20px 80px}
+a{color:var(--acc2)}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:18px 0 8px}
+h2{font-size:24px;margin:44px 0 10px;padding-top:10px;border-top:1px solid var(--line)}
+p,li{color:#d6d4e2}
+.lead{color:var(--mut);font-size:18px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.toc a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;color:var(--ink);font-size:15px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details p,details li{margin:8px 0}
+code{background:#24222f;border-radius:6px;padding:2px 6px;font-size:15px}
+.box{border:1px solid #3a3550;border-radius:14px;padding:16px 18px;background:#1c1a26;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+code{overflow-wrap:anywhere}td{overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:14px}td,th{padding:8px 4px}}
+</style>
+</head>
+<body><main>
+<a href="index.html">← Voltar para o DelayLive</a>
+<h1>Central de ajuda</h1>
+<p class="lead">Tudo para instalar, configurar e resolver problemas. Não achou? Fale com a gente pelo Discord <b>npz1n</b> ou pelo e-mail <a href="mailto:Oliveira_7b@live.com">Oliveira_7b@live.com</a>.</p>
+<div class="toc">
+  <a href="#instalar">Instalar e ativar</a><a href="#obs">OBS</a><a href="#plataformas">Plataformas</a>
+  <a href="#recursos">Recursos</a><a href="#problemas">Problemas comuns</a><a href="#compra">Compra e key</a><a href="#suporte">Suporte</a>
+</div>
+
+<h2 id="instalar">Instalar e ativar</h2>
+<details open><summary>Como instalo?</summary>
+<ol><li>Baixe o instalador em <a href="index.html#comecar">delaylive.com.br</a>.</li>
+<li>Abra o arquivo e siga o instalador. Precisa de Windows 10 ou 11 (64 bits).</li>
+<li>Abra o DelayLive. Escolha <b>Testar grátis</b> ou cole a sua key em <b>Ativar</b>.</li></ol></details>
+<details><summary>O Windows mostrou "O Windows protegeu o computador"</summary>
+<p>Isso aparece com programas novos que ainda não têm assinatura digital. É seguro: clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. Se o navegador disser "download incomum", escolha <b>Manter</b>.</p></details>
+<details><summary>Como atualizo o app?</summary>
+<p>Quando sai uma versão nova, aparece o botão roxo <b>Atualizar</b> no rodapé do app. Um clique baixa, confere e instala. Suas keys e configurações continuam iguais.</p></details>
+<details><summary>Abrir junto com o Windows</summary>
+<p>No app: <b>⚙ Opções → Geral → Iniciar o DelayLive junto com o Windows</b>. Ele abre minimizado na bandeja, perto do relógio.</p></details>
+
+<h2 id="obs">Configurar o OBS</h2>
+<details open><summary>O que coloco no OBS?</summary>
+<ol><li>No OBS: <b>Configurações → Transmissão</b>.</li>
+<li>Serviço: <b>Personalizado</b>.</li>
+<li>Servidor: <code>rtmp://127.0.0.1:1935/live</code> e chave: <code>obs</code> (os dois aparecem no DelayLive, com botão Copiar).</li>
+<li>Em <b>Saída → Codificador</b>, use <b>H.264</b> (NVIDIA NVENC H.264, AMD H.264 ou x264). O áudio deve ser AAC (padrão do OBS).</li></ol>
+<div class="box">Por que H.264? A Twitch só aceita H.264 por esse caminho, e a tela de censura do DelayLive também precisa dele. Com HEVC ou AV1, o app avisa ao lado do botão de censura.</div></details>
+<details><summary>Abrir o DelayLive junto com o OBS</summary>
+<p>No OBS: <b>Ferramentas → Scripts → +</b> e escolha o arquivo <code>abrir-delaylive.lua</code> que fica na pasta <code>obs</code> dentro da pasta de instalação do DelayLive.</p></details>
+
+<h2 id="plataformas">Plataformas: onde achar servidor e chave</h2>
+<table>
+<tr><th>Plataforma</th><th>Servidor</th><th>Chave</th></tr>
+<tr><td><b>Twitch</b></td><td><code>rtmp://live.twitch.tv/app</code></td><td>Painel do criador → Configurações → Transmissão → <b>Chave de transmissão principal</b></td></tr>
+<tr><td><b>YouTube</b></td><td><code>rtmp://a.rtmp.youtube.com/live2</code></td><td>YouTube Studio → Transmitir ao vivo → <b>Chave da transmissão</b></td></tr>
+<tr><td><b>Kick</b></td><td>O <b>Stream URL</b> do painel da Kick (começa com <code>rtmps://</code>)</td><td>Painel da Kick → <b>Stream Key</b></td></tr>
+</table>
+<div class="box">⚠ No campo servidor vai o endereço que começa com <code>rtmp://</code> ou <code>rtmps://</code>, nunca o link do canal (<code>https://twitch.tv/...</code>). O app avisa se isso acontecer.</div>
+
+<h2 id="recursos">Recursos</h2>
+<details><summary>Mudar o delay com a live no ar</summary>
+<p>Use os botões rápidos ou digite o tempo e toque em <b>Aplicar</b>. Aumentar volta a live e repete o trecho; diminuir pula para frente. Sem a live cair.</p></details>
+<details><summary>Perfis de delay</summary>
+<p>Os botões de perfil (Ao vivo, Normal, Partida, Campeonato) aplicam um delay salvo. Toque no <b>✎</b> para mudar nomes e tempos. Atalhos: <b>Ctrl+Alt+1</b> a <b>4</b>.</p></details>
+<details><summary>Censura</summary>
+<p><b>Censurar últimos</b> troca pela tela de censura o trecho que ainda não foi ao ar. <b>Censura contínua</b> deixa tudo censurado até você desligar. Precisa de H.264 no OBS.</p></details>
+<details><summary>Prévia com delay</summary>
+<p>O botão <b>👁 Ver prévia com delay</b> abre uma janela com o que o público está vendo. Arraste a borda para mudar o tamanho. Sem áudio, para não ecoar.</p></details>
+<details><summary>Atalhos de teclado</summary>
+<table>
+<tr><td><b>Ctrl+F9</b></td><td>Censurar os últimos segundos</td></tr>
+<tr><td><b>Ctrl+Shift+F9</b></td><td>Ligar/desligar a censura contínua</td></tr>
+<tr><td><b>Ctrl+F10</b> / <b>Ctrl+F11</b></td><td>Diminuir / aumentar o delay 10 s</td></tr>
+<tr><td><b>Ctrl+Alt+1</b> a <b>4</b></td><td>Perfis de delay</td></tr>
+</table>
+<p>Funcionam com o jogo em tela cheia. Dá para trocar em <b>⚙ Opções → Atalhos de teclado</b>.</p></details>
+<details><summary>Delay automático por cena do OBS</summary>
+<ol><li>No OBS: <b>Ferramentas → Configurações do servidor WebSocket</b> → marque <b>Ativar o servidor WebSocket</b>.</li>
+<li>Toque em <b>Mostrar informações de conexão</b> e copie a porta e a senha.</li>
+<li>No DelayLive: <b>⚙ Opções → Delay por cena do OBS</b>. Ligue, cole porta e senha e diga o delay de cada cena (o nome igual ao do OBS).</li></ol>
+<p>Cenas que não estão na lista não mudam o delay.</p></details>
+<details><summary>Stream Deck</summary>
+<p>No app, toque em <b>Abrir pasta de atalhos do Stream Deck</b>. No Stream Deck, use a ação <b>Sistema → Abrir</b> e escolha o arquivo do comando (por exemplo, <code>Delay mais 10s.vbs</code> ou <code>Perfil 1.vbs</code>).</p></details>
+
+<h2 id="problemas">Problemas comuns</h2>
+<details><summary>"A plataforma recusou a conexão"</summary>
+<p>Quase sempre é a chave: copie de novo a chave de transmissão no painel da plataforma (se você clicou em "redefinir", a antiga parou de valer) e confira o servidor. Na Twitch, confira também se o OBS está em H.264.</p></details>
+<details><summary>"O endereço do servidor não existe" ou "sem conexão com a internet"</summary>
+<p>Confira se o servidor foi digitado certo e se a internet do PC está funcionando.</p></details>
+<details><summary>"A conexão demorou demais"</summary>
+<p>Internet lenta ou caída, ou um firewall/antivírus bloqueando. Se o Windows ou o antivírus perguntar sobre o <code>ffmpeg.exe</code>, permita.</p></details>
+<details><summary>"Falha na conexão segura (RTMPS)"</summary>
+<p>Acontece com a Kick quando a data ou a hora do Windows estão erradas. Acerte em Configurações → Hora e idioma → Definir hora automaticamente.</p></details>
+<details><summary>O DelayLive diz "Aguardando OBS"</summary>
+<p>Inicie a transmissão no OBS (botão <b>Iniciar transmissão</b>) e confira se o servidor no OBS é o que o DelayLive mostra.</p></details>
+<details><summary>A live caiu sozinha várias vezes</summary>
+<p>Veja a velocidade e o número de quedas ao lado de cada plataforma. Se cair muito, sua internet não está aguentando a taxa de bits do OBS: diminua a taxa em <b>Saída → Taxa de bits</b>.</p></details>
+
+<h2 id="compra">Compra e key</h2>
+<details><summary>Como compro?</summary>
+<p>Em <a href="index.html#planos">Planos</a>, escolha o plano, digite o e-mail e pague o Pix. A key aparece na tela e chega no seu e-mail.</p></details>
+<details><summary>Perdi minha key</summary>
+<p>Use <a href="index.html#recuperar">Recuperar minha key</a> com o e-mail da compra.</p></details>
+<details><summary>Troquei de PC</summary>
+<p>Cada key fica ativa em um PC. Fale com a gente com a key ou o e-mail da compra que liberamos para o PC novo.</p></details>
+<details><summary>Renovar a key</summary>
+<p>No app, toque em <b>Renovar</b> (aparece em keys mensais e anuais) ou, no site, cole a key em Planos. Os dias são somados na mesma key.</p></details>
+<details><summary>Reembolso</summary>
+<p>Você tem 7 dias depois da compra. Fale com a gente pelo e-mail ou Discord com o e-mail da compra. Devolvemos pelo Pix e a key é cancelada.</p></details>
+
+<h2 id="suporte">Suporte</h2>
+<p>Antes de chamar, toque em <b>📋 Copiar registro para o suporte</b> no app (ao lado de "Registro") e cole na mensagem. Ele não leva nenhuma chave de transmissão e ajuda a resolver bem mais rápido.</p>
+<p>Discord: <b>npz1n</b> · E-mail: <a href="mailto:Oliveira_7b@live.com">Oliveira_7b@live.com</a></p>
+</main></body>
+</html>
