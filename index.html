@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EtLKmbjuJ6/4CGGXdD0pFkho9jeQLqX9h2lMPb5v9w0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://lckwlsyriqwofursyjzq.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hz87XzJdrkK7DKnfZpeGqxAwbvvk05ug0DvGGUnoyfk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://lckwlsyriqwofursyjzq.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DelayLive — delay na live que muda na hora</title>
@@ -228,18 +228,40 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 .wait{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:15px;justify-content:center}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--ok);animation:pulse 1.2s infinite}
 @keyframes pulse{50%{opacity:.25}}
+/* skeleton: preços piscando enquanto chegam do servidor */
+.plans.loading [data-price],.plans.loading [data-calc],.plans.loading [data-buy]{color:transparent!important;border-radius:8px;
+  background:linear-gradient(90deg,rgba(255,255,255,.06) 25%,rgba(255,255,255,.16) 50%,rgba(255,255,255,.06) 75%);
+  background-size:300% 100%;animation:skel 1.3s ease-in-out infinite;user-select:none}
+.plans.loading [data-buy]{pointer-events:none;border-color:transparent}
+.plans.loading .price small{opacity:.35}
+@keyframes skel{0%{background-position:100% 0}100%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.plans.loading [data-price],.plans.loading [data-calc],.plans.loading [data-buy]{animation:none}}
+/* toast: aviso que aparece e some sozinho */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:9999;display:flex;align-items:center;gap:10px;
+  background:#16161d;color:#fff;border:1px solid var(--ok);border-left-width:5px;border-radius:12px;padding:12px 16px;font-size:15px;
+  box-shadow:0 10px 30px rgba(0,0,0,.45);transition:opacity .2s,transform .2s;pointer-events:none;max-width:min(92vw,460px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast b{color:var(--ok);font-size:17px}
+/* tooltip: etiqueta ao parar o mouse (ou tocar) */
+.tip{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:6px;border-radius:50%;
+  border:1px solid currentColor;font-size:11px;font-weight:700;line-height:1;cursor:help;opacity:.75;vertical-align:middle;background:none;color:inherit;padding:0}
+.tip:hover,.tip:focus-visible{opacity:1}
+.tip::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:max-content;max-width:240px;
+  background:#0d0d12;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:7px 10px;font-size:13px;font-weight:400;
+  line-height:1.35;text-align:left;white-space:normal;opacity:0;pointer-events:none;transition:opacity .15s;z-index:50}
+.tip:hover::after,.tip:focus-visible::after,.tip.open::after{opacity:1}
 </style>
 <section id="planos"><div class="w">
   <p class="kick">Planos</p>
   <h2>Pague com Pix e receba a key na hora</h2>
-  <div class="plans">
+  <div class="plans loading" aria-busy="true">
     <div class="plan"><h3>Mensal</h3><p class="price"><span data-price="mensal">R$ 19,90</span> <small>/ 30 dias</small></p>
       <ul><li>Todos os recursos, 1 PC</li><li>Bom para usar num evento ou mês específico</li><li>Sem cobrança automática: renova se quiser</li></ul>
-      <button class="btn sec" type="button" data-buy="mensal">Comprar mensal</button><p class="assure">7 dias de garantia · Pix pelo Mercado Pago</p></div>
-    <div class="plan best"><span class="tag">Melhor custo-benefício</span><h3>Anual</h3><p class="price"><span data-price="anual">R$ 149,90</span> <small>/ 1 ano</small></p>
+      <button class="btn sec" type="button" data-buy="mensal">Comprar mensal</button><p class="assure">7 dias de garantia · Pix pelo Mercado Pago<button type="button" class="tip" aria-label="Sobre a garantia" data-tip="Não gostou? Peça o reembolso em até 7 dias pelo e-mail ou pelo Discord, e o valor volta pelo Pix.">?</button></p></div>
+    <div class="plan best"><span class="tag">Melhor custo-benefício</span><h3>Anual<button type="button" class="tip" aria-label="Sobre o anual" data-tip="Paga uma vez por 1 ano inteiro. Sai mais barato que 12 meses do mensal.">?</button></h3><p class="price"><span data-price="anual">R$ 149,90</span> <small>/ 1 ano</small></p>
       <ul><li>Todos os recursos, 1 PC</li><li>Sai por <b data-calc="anual-mes">R$ 12,49</b> por mês</li><li>Economia de <b data-calc="anual-eco">R$ 88,90</b> (<span data-calc="anual-pct">37%</span>) contra 12 meses do mensal</li></ul>
       <button class="btn pri" type="button" data-buy="anual">Comprar anual</button><p class="assure">7 dias de garantia · Pix pelo Mercado Pago</p></div>
-    <div class="plan" id="card-vital"><span class="tag promo" id="promo-tag" hidden>Lançamento</span><h3>Vitalícia</h3><p class="price"><span class="was" id="vital-was" hidden></span><span data-price="vitalicia">R$ 450,00</span> <small>uma vez</small></p><p class="promoline" id="promo-line" hidden></p>
+    <div class="plan" id="card-vital"><span class="tag promo" id="promo-tag" hidden>Lançamento</span><h3>Vitalícia<button type="button" class="tip" aria-label="Sobre a vitalícia" data-tip="Paga uma vez e a key nunca vence. Inclui as atualizações do app.">?</button></h3><p class="price"><span class="was" id="vital-was" hidden></span><span data-price="vitalicia">R$ 450,00</span> <small>uma vez</small></p><p class="promoline" id="promo-line" hidden></p>
       <ul><li>Todos os recursos, 1 PC</li><li>Paga uma vez e nunca mais vence</li><li>Sai mais barato que o mensal a partir do <b data-calc="vital-mes">13º mês</b></li></ul>
       <button class="btn sec" type="button" data-buy="vitalicia">Comprar vitalícia</button><p class="assure">7 dias de garantia · Pix pelo Mercado Pago</p></div>
   </div>
@@ -258,13 +280,14 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
   </div>
 </div></section>
 
-<dialog id="pay" aria-labelledby="pay-t"><div class="dl">
+<div class="toast" id="toast" role="status" aria-live="polite"><b>✓</b><span id="toast-t"></span></div>
+<dialog id="pay" aria-labelledby="pay-t"><div class="toast" id="toast-dlg" role="status" aria-live="polite"><b>✓</b><span id="toast-dlg-t"></span></div><div class="dl">
   <div id="st-email">
     <h3 id="pay-t">Comprar <span id="pay-plan"></span></h3>
     <p>Digite seu e-mail. Ele fica registrado na sua compra, caso você precise recuperar a key.</p>
     <input id="pay-email" type="email" autocomplete="email" placeholder="seu@email.com" aria-label="E-mail">
     <p class="lgpd">Usamos seu e-mail só para registrar a compra e falar com você sobre ela. O pagamento é processado pelo Mercado Pago. Veja a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e os <a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a>.</p>
-    <label class="cuplabel" for="pay-cupom">Cupom (opcional)</label>
+    <label class="cuplabel" for="pay-cupom">Cupom (opcional)</label><button type="button" class="tip" aria-label="Sobre o cupom" data-tip="Ganhou o cupom de um streamer parceiro? Digite aqui para ganhar o desconto. O link do parceiro já preenche sozinho.">?</button>
     <div class="cupomfield"><input id="pay-cupom" placeholder="CODIGO" autocomplete="off" maxlength="30" style="text-transform:uppercase"><button class="btn sec" type="button" id="pay-cupom-go">Aplicar</button></div>
     <p class="cupmsg" id="pay-cupom-msg" hidden></p>
     <div class="err" id="pay-err" role="alert"></div>
@@ -479,11 +502,31 @@ if (window.top !== window.self) { document.documentElement.style.display = "none
     if (m && a){ const eco = m * 12 - a; set("anual-mes", brl(a / 12)); set("anual-eco", brl(Math.max(0, eco))); set("anual-pct", Math.round(Math.max(0, eco) / (m * 12) * 100) + "%"); }
     if (m && v){ set("vital-mes", Math.ceil(v / m + 1e-9) + "º mês"); }
   }
+  const plansBox = document.querySelector(".plans");
+  const plansReady = () => { if (plansBox){ plansBox.classList.remove("loading"); plansBox.removeAttribute("aria-busy"); } };
+  const plansTimer = setTimeout(plansReady, 6000);              // servidor lento: mostra os preços guardados na página
   call({action: "plans"}).then(j => {
     for (const [k, v] of Object.entries(j.prices || {})) document.querySelectorAll(`[data-price="${k}"]`).forEach(e => e.textContent = brl(v));
     calc(j.prices || {});
     promo(j);
-  }).catch(() => {});
+  }).catch(() => {}).finally(() => { clearTimeout(plansTimer); plansReady(); });
+  // toast: aviso curto que some sozinho (dentro da janela do Pix quando ela está aberta)
+  let toastJob = 0;
+  function toast(msg){
+    const inDlg = $("pay") && $("pay").open;
+    const el = $(inDlg ? "toast-dlg" : "toast"), tx = $(inDlg ? "toast-dlg-t" : "toast-t");
+    if (!el) return;
+    tx.textContent = msg; el.classList.add("on");
+    clearTimeout(toastJob); toastJob = setTimeout(() => el.classList.remove("on"), 2600);
+  }
+  // tooltip no celular: tocar abre e fecha
+  document.querySelectorAll(".tip").forEach(t => t.addEventListener("click", ev => {
+    ev.preventDefault(); ev.stopPropagation();
+    const was = t.classList.contains("open");
+    document.querySelectorAll(".tip.open").forEach(x => x.classList.remove("open"));
+    if (!was) t.classList.add("open");
+  }));
+  document.addEventListener("click", () => document.querySelectorAll(".tip.open").forEach(x => x.classList.remove("open")));
   function openRenew(){ $("renew").hidden = false; $("renew-open").hidden = true; $("renew-open").setAttribute("aria-expanded", "true"); }
   $("renew-open").addEventListener("click", () => { openRenew(); $("renew-key").focus(); });
 
@@ -549,12 +592,12 @@ if (window.top !== window.self) { document.documentElement.style.display = "none
     } catch (_) { /* tenta de novo */ }
     poll = setTimeout(check, 4000);
   }
-  async function copy(text, btn){
-    try { await navigator.clipboard.writeText(text); const t = btn.textContent; btn.textContent = "Copiado!"; setTimeout(() => btn.textContent = t, 1600); }
+  async function copy(text, btn, msg){
+    try { await navigator.clipboard.writeText(text); const t = btn.textContent; btn.textContent = "Copiado!"; setTimeout(() => btn.textContent = t, 1600); toast(msg); }
     catch { btn.textContent = "Selecione e copie"; }
   }
-  $("pix-copy").addEventListener("click", e => copy($("pix-code").value, e.currentTarget));
-  $("ok-copy").addEventListener("click", e => copy($("ok-key").textContent, e.currentTarget));
+  $("pix-copy").addEventListener("click", e => copy($("pix-code").value, e.currentTarget, "Código Pix copiado. Cole no app do seu banco."));
+  $("ok-copy").addEventListener("click", e => copy($("ok-key").textContent, e.currentTarget, "Key copiada. Cole no DelayLive e clique em Ativar."));
   // ---------- recuperar key por e-mail
   $("rec-form").addEventListener("submit", async ev => {
     ev.preventDefault();
