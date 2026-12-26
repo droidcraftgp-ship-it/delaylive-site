@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /DelayLive-Setup.exe
+Disallow: /videos/
 
 Sitemap: https://delaylive.com.br/sitemap.xml
