@@ -84,6 +84,17 @@ code{overflow-wrap:anywhere}td{overflow-wrap:anywhere}
 <details><summary>Proteção contra queda do OBS</summary>
 <p>Em <b>⚙ Opções → Geral</b>, ligue <b>Proteção contra queda do OBS</b> e escolha por quanto tempo segurar (30 s a 5 min). Se o OBS travar ou fechar, o público vê a tela <b>VOLTAMOS JÁ</b> em vez de a live acabar. Quando o OBS volta, a live continua na mesma transmissão e com o mesmo delay.</p>
 <p>Para encerrar de propósito, pare primeiro as plataformas no DelayLive. Precisa de H.264 no OBS.</p></details>
+<details id="vod"><summary>Faixa do VOD da Twitch (música fora do VOD)</summary>
+<p>A partir da versão 2.6, o DelayLive repassa para a Twitch a 2ª faixa de áudio que o OBS faz só para o VOD. Assim a música toca na live, mas não fica gravada no VOD. As outras plataformas recebem o áudio normal.</p>
+<p><b>Jeito fácil:</b> em <b>⚙ Opções → Geral</b>, toque em <b>Configurar o OBS sozinho…</b> e siga os dois passos da janela. Para o passo 2, o WebSocket do OBS precisa estar ligado (<b>Ferramentas → Configurações do servidor WebSocket</b>).</p>
+<p><b>Na mão:</b></p>
+<ol><li>No OBS, toque em <b>Arquivo → Mostrar pasta de configurações</b> e depois feche o OBS.</li>
+<li>Na pasta que abriu, abra o arquivo <b>user.ini</b> (nas versões antigas do OBS, <b>global.ini</b>) com o Bloco de Notas. Logo abaixo da linha <code>[General]</code>, coloque <code>EnableCustomServerVodTrack=true</code> e salve.</li>
+<li>Abra o OBS. Em <b>Configurações → Saída</b>, use o modo <b>Avançado</b> e, na aba <b>Transmissão</b>, marque <b>Faixa de VOD da Twitch</b> e escolha a <b>Faixa 2</b>.</li>
+<li>No mixer de áudio, toque na engrenagem → <b>Propriedades avançadas de áudio</b>. Deixe a música só na Faixa 1 e o microfone e o jogo nas Faixas 1 e 2.</li>
+<li>No DelayLive: <b>⚙ Opções → Geral</b> → marque <b>Repassar a 2ª faixa de áudio do OBS (VOD) para a Twitch</b> e salve. Pare e inicie a transmissão no OBS.</li></ol>
+<p><b>Sem música em outras plataformas:</b> na tabela de plataformas, mude a coluna <b>Áudio</b> para <b>sem música</b> (por exemplo no YouTube, no Kick ou no Restream). A plataforma passa a receber o áudio da faixa 2, sem a música. Dá para trocar com a live no ar.</p>
+<p>Quando estiver certo, a tela principal mostra <b>faixa do VOD ✓</b>. Se aparecer <b>sem faixa do VOD</b>, confira os passos 2 e 3.</p></details>
 <details><summary>Chat unido (Twitch, YouTube e Kick)</summary>
 <p>Em <b>⚙ Opções → Chat</b>, ligue o chat unido e coloque os seus canais (nome ou link). Não precisa de login. O botão <b>💬 Chat unido</b> abre uma janela com as mensagens das três plataformas juntas.</p>
 <p>Para mostrar na live: copie o link da aba <b>Chat</b> e, no OBS, vá em <b>Fontes → + → Navegador</b>, cole em <b>URL</b> e use largura 400 e altura 600. O DelayLive precisa estar aberto.</p>
