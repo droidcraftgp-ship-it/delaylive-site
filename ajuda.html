@@ -84,6 +84,9 @@ code{overflow-wrap:anywhere}td{overflow-wrap:anywhere}
 <details><summary>Proteção contra queda do OBS</summary>
 <p>Em <b>⚙ Opções → Geral</b>, ligue <b>Proteção contra queda do OBS</b> e escolha por quanto tempo segurar (30 s a 5 min). Se o OBS travar ou fechar, o público vê a tela <b>VOLTAMOS JÁ</b> em vez de a live acabar. Quando o OBS volta, a live continua na mesma transmissão e com o mesmo delay.</p>
 <p>Para encerrar de propósito, pare primeiro as plataformas no DelayLive. Precisa de H.264 no OBS.</p></details>
+<details id="encerrar"><summary>Encerrar a live na hora (sem esperar a proteção de queda)</summary>
+<p>Quando o OBS para de mandar a live, aparece o botão <b>⏹ Encerrar a live agora</b> logo abaixo do status. Ele encerra a live em todas as plataformas na hora, e o VOD fica salvo. Também funciona pelo atalho <b>Ctrl+Shift+F12</b>, pelo ícone na bandeja e pelo atalho <b>Encerrar agora</b> do Stream Deck.</p>
+<p>Quando você inicia a transmissão de novo no OBS, o DelayLive começa uma live nova sozinho nas mesmas plataformas. Se não quiser, toque em <b>Parar todas</b>.</p></details>
 <details id="vod"><summary>Faixa do VOD da Twitch (música fora do VOD)</summary>
 <p>A partir da versão 2.6, o DelayLive repassa para a Twitch a 2ª faixa de áudio que o OBS faz só para o VOD. Assim a música toca na live, mas não fica gravada no VOD. As outras plataformas recebem o áudio normal.</p>
 <p><b>Jeito fácil:</b> em <b>⚙ Opções → Geral</b>, toque em <b>Configurar o OBS sozinho…</b> e siga os dois passos da janela. Para o passo 2, o WebSocket do OBS precisa estar ligado (<b>Ferramentas → Configurações do servidor WebSocket</b>).</p>
