@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hz87XzJdrkK7DKnfZpeGqxAwbvvk05ug0DvGGUnoyfk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://lckwlsyriqwofursyjzq.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Q/S//kadhCaKkTXSBSfONoN1c7iNpA9QwKFxlT6kpd4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://lckwlsyriqwofursyjzq.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DelayLive — delay na live que muda na hora</title>
@@ -57,7 +57,7 @@ p{margin:0}a{color:inherit}
 .kick{color:var(--acc2);font-weight:600;font-size:15px;margin-bottom:12px}
 section{padding:84px 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
+#renew-key,#pay-cupom{font-family:Consolas,"Cascadia Mono","Roboto Mono",ui-monospace,monospace;font-variant-numeric:slashed-zero}</style>
 </head>
 <body>
 <a class="skip" href="#principal">Pular para o conteúdo</a>
@@ -86,7 +86,7 @@ nav .btn{min-height:42px;padding:0 16px;font-size:15px}
 .hero .lead{color:var(--mut);font-size:clamp(17px,1.35vw,22px);margin:20px 0 28px;max-width:34em}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .note{color:var(--mut);font-size:14px;margin-top:14px}
-.shot{border-radius:16px;overflow:hidden;border:1px solid #3a3550;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 6px rgba(145,71,255,.12)}
+.shot{border-radius:16px;overflow:hidden;border:1px solid #3a3550;box-shadow:0 30px 80px rgba(14,6,34,.6),0 0 0 6px rgba(145,71,255,.12)}
 .shot img{display:block;width:100%;height:auto}
 @media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr)}.hero{padding-top:40px}}
 @media(min-width:1500px){.w{max-width:1380px}}
@@ -127,19 +127,19 @@ nav .btn{min-height:42px;padding:0 16px;font-size:15px}
 <section id="como"><div class="w">
   <p class="kick">Como funciona</p>
   <h2>Aumentou o delay? A live volta e repete o trecho.</h2>
-  <p style="color:var(--mut);max-width:44em;margin-top:14px">Exemplo: você está com 15 s de delay e passa para 45 s no meio da live.</p>
+  <p style="color:var(--mut);max-width:44em;margin-top:14px">Exemplo: você está com 15&nbsp;s de delay e passa para 45&nbsp;s no meio da live.</p>
   <div class="cols">
     <div class="case bad">
       <h3>Delay do OBS</h3>
       <p>Para mudar, você para e reinicia a transmissão. Quem assiste vê a live cair.</p>
       <div class="track" aria-label="Linha do tempo: live, depois 30 segundos parada, depois live"><span class="t-live" style="width:40%">live</span><span class="t-spin" style="width:30%">carregando…</span><span class="t-new" style="width:30%">live</span></div>
-      <div class="leg"><span>agora</span><span>+30 s</span></div>
+      <div class="leg"><span>agora</span><span>+30&nbsp;s</span></div>
     </div>
     <div class="case good">
       <h3>DelayLive</h3>
-      <p>A live volta 30 s e retransmite esse trecho, sem parar. Quem assiste não vê tela de carregamento.</p>
-      <div class="track" aria-label="Linha do tempo: live, depois os últimos 30 segundos repetidos, depois live com 45 segundos de delay"><span class="t-live" style="width:40%">live</span><span class="t-rep" style="width:30%">repete 30 s</span><span class="t-new" style="width:30%">live (45 s)</span></div>
-      <div class="leg"><span>agora</span><span>+30 s</span></div>
+      <p>A live volta 30&nbsp;s e retransmite esse trecho, sem parar. Quem assiste não vê tela de carregamento.</p>
+      <div class="track" aria-label="Linha do tempo: live, depois os últimos 30 segundos repetidos, depois live com 45 segundos de delay"><span class="t-live" style="width:40%">live</span><span class="t-rep" style="width:30%">repete 30&nbsp;s</span><span class="t-new" style="width:30%">live (45&nbsp;s)</span></div>
+      <div class="leg"><span>agora</span><span>+30&nbsp;s</span></div>
     </div>
   </div>
   <div class="tut">
@@ -161,7 +161,7 @@ nav .btn{min-height:42px;padding:0 16px;font-size:15px}
   <p class="kick">Recursos</p>
   <h2>Tudo o que a sua live precisa num só lugar</h2>
   <div class="feats">
-    <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><h3>Delay de segundos a minutos</h3><p>Escolha o tempo ou use +10 s, +30 s, +1 min e "ao vivo". Muda na hora, sem reiniciar.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><h3>Delay de segundos a minutos</h3><p>Escolha o tempo ou use +10&nbsp;s, +30&nbsp;s, +1&nbsp;min e "ao vivo". Muda na hora, sem reiniciar.</p></div>
     <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3>Várias plataformas juntas</h3><p>Twitch, YouTube, Kick ou qualquer servidor RTMP ao mesmo tempo. Liga e desliga cada uma separadamente.</p></div>
     <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><h3>Botão de censura</h3><p>Escapou algo? Um toque troca os últimos segundos pela tela "CENSURADO", antes de chegar ao público.</p></div>
     <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><h3>Pronto para Stream Deck</h3><p>Atalhos prontos para delay, censura e plataformas. É só arrastar para uma tecla.</p></div>
@@ -222,8 +222,8 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 .dl input{width:100%;min-height:48px;border-radius:10px;border:1px solid #4a4760;background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px;margin:12px 0}
 .dl .row{display:flex;gap:10px;margin-top:6px}.dl .row .btn{flex:1}
 .qr{display:block;width:220px;height:220px;margin:14px auto;background:#fff;border-radius:12px;padding:8px}
-.code{width:100%;font:13px/1.4 ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--ink);resize:none;height:76px}
-.keybox{font:600 18px ui-monospace,monospace;text-align:center;background:var(--bg);border:1.5px dashed var(--acc2);border-radius:12px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
+.code{width:100%;font:13px/1.4 Consolas,"Cascadia Mono","Roboto Mono",ui-monospace,monospace;font-variant-numeric:slashed-zero;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--ink);resize:none;height:76px}
+.keybox{font:600 18px Consolas,"Cascadia Mono","Roboto Mono",ui-monospace,monospace;font-variant-numeric:slashed-zero;text-align:center;background:var(--bg);border:1.5px dashed var(--acc2);border-radius:12px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
 .err{color:#ff8a95;font-size:15px;min-height:1.2em;margin-top:6px}
 .wait{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:15px;justify-content:center}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--ok);animation:pulse 1.2s infinite}
@@ -239,7 +239,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 /* toast: aviso que aparece e some sozinho */
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:9999;display:flex;align-items:center;gap:10px;
   background:#16161d;color:#fff;border:1px solid var(--ok);border-left-width:5px;border-radius:12px;padding:12px 16px;font-size:15px;
-  box-shadow:0 10px 30px rgba(0,0,0,.45);transition:opacity .2s,transform .2s;pointer-events:none;max-width:min(92vw,460px)}
+  box-shadow:0 10px 30px rgba(14,6,34,.5);transition:opacity .2s,transform .2s;pointer-events:none;max-width:min(92vw,460px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast b{color:var(--ok);font-size:17px}
 /* tooltip: etiqueta ao parar o mouse (ou tocar) */
@@ -255,17 +255,17 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
   <p class="kick">Planos</p>
   <h2>Pague com Pix e receba a key na hora</h2>
   <div class="plans loading" aria-busy="true">
-    <div class="plan"><h3>Mensal</h3><p class="price"><span data-price="mensal">R$ 19,90</span> <small>/ 30 dias</small></p>
-      <ul><li>Todos os recursos, 1 PC</li><li>Bom para usar num evento ou mês específico</li><li>Sem cobrança automática: renova se quiser</li></ul>
-      <button class="btn sec" type="button" data-buy="mensal">Comprar mensal</button><p class="assure">7 dias de garantia · Pix pelo Mercado Pago<button type="button" class="tip" aria-label="Sobre a garantia" data-tip="Não gostou? Peça o reembolso em até 7 dias pelo e-mail ou pelo Discord, e o valor volta pelo Pix.">?</button></p></div>
-    <div class="plan best"><span class="tag">Melhor custo-benefício</span><h3>Anual<button type="button" class="tip" aria-label="Sobre o anual" data-tip="Paga uma vez por 1 ano inteiro. Sai mais barato que 12 meses do mensal.">?</button></h3><p class="price"><span data-price="anual">R$ 149,90</span> <small>/ 1 ano</small></p>
-      <ul><li>Todos os recursos, 1 PC</li><li>Sai por <b data-calc="anual-mes">R$ 12,49</b> por mês</li><li>Economia de <b data-calc="anual-eco">R$ 88,90</b> (<span data-calc="anual-pct">37%</span>) contra 12 meses do mensal</li></ul>
-      <button class="btn pri" type="button" data-buy="anual">Comprar anual</button><p class="assure">7 dias de garantia · Pix pelo Mercado Pago</p></div>
-    <div class="plan" id="card-vital"><span class="tag promo" id="promo-tag" hidden>Lançamento</span><h3>Vitalícia<button type="button" class="tip" aria-label="Sobre a vitalícia" data-tip="Paga uma vez e a key nunca vence. Inclui as atualizações do app.">?</button></h3><p class="price"><span class="was" id="vital-was" hidden></span><span data-price="vitalicia">R$ 450,00</span> <small>uma vez</small></p><p class="promoline" id="promo-line" hidden></p>
-      <ul><li>Todos os recursos, 1 PC</li><li>Paga uma vez e nunca mais vence</li><li>Sai mais barato que o mensal a partir do <b data-calc="vital-mes">13º mês</b></li></ul>
-      <button class="btn sec" type="button" data-buy="vitalicia">Comprar vitalícia</button><p class="assure">7 dias de garantia · Pix pelo Mercado Pago</p></div>
+    <div class="plan"><h3>Mensal</h3><p class="price"><span data-price="mensal">R$&nbsp;19,90</span> <small>/ 30&nbsp;dias</small></p>
+      <ul><li>Todos os recursos, 1&nbsp;PC</li><li>Bom para usar num evento ou mês específico</li><li>Sem cobrança automática: renova se quiser</li></ul>
+      <button class="btn sec" type="button" data-buy="mensal">Comprar mensal</button><p class="assure">7&nbsp;dias de garantia · Pix pelo Mercado Pago<button type="button" class="tip" aria-label="Sobre a garantia" data-tip="Não gostou? Peça o reembolso em até 7 dias pelo e-mail ou pelo Discord, e o valor volta pelo Pix.">?</button></p></div>
+    <div class="plan best"><span class="tag">Melhor custo-benefício</span><h3>Anual<button type="button" class="tip" aria-label="Sobre o anual" data-tip="Paga uma vez por 1 ano inteiro. Sai mais barato que 12 meses do mensal.">?</button></h3><p class="price"><span data-price="anual">R$&nbsp;149,90</span> <small>/ 1&nbsp;ano</small></p>
+      <ul><li>Todos os recursos, 1&nbsp;PC</li><li>Sai por <b data-calc="anual-mes">R$&nbsp;12,49</b> por mês</li><li>Economia de <b data-calc="anual-eco">R$&nbsp;88,90</b> (<span data-calc="anual-pct">37%</span>) contra 12&nbsp;meses do mensal</li></ul>
+      <button class="btn pri" type="button" data-buy="anual">Comprar anual</button><p class="assure">7&nbsp;dias de garantia · Pix pelo Mercado Pago</p></div>
+    <div class="plan" id="card-vital"><span class="tag promo" id="promo-tag" hidden>Lançamento</span><h3>Vitalícia<button type="button" class="tip" aria-label="Sobre a vitalícia" data-tip="Paga uma vez e a key nunca vence. Inclui as atualizações do app.">?</button></h3><p class="price"><span class="was" id="vital-was" hidden></span><span data-price="vitalicia">R$&nbsp;450,00</span> <small>uma vez</small></p><p class="promoline" id="promo-line" hidden></p>
+      <ul><li>Todos os recursos, 1&nbsp;PC</li><li>Paga uma vez e nunca mais vence</li><li>Sai mais barato que o mensal a partir do <b data-calc="vital-mes">13º mês</b></li></ul>
+      <button class="btn sec" type="button" data-buy="vitalicia">Comprar vitalícia</button><p class="assure">7&nbsp;dias de garantia · Pix pelo Mercado Pago</p></div>
   </div>
-  <div class="trialcta"><p class="js-trial-plans">Ainda não testou? Baixe e use grátis por 7 dias, sem cartão e sem key.</p><a class="btn sec js-download" href="#comecar">Baixar e testar grátis</a></div>
+  <div class="trialcta"><p class="js-trial-plans">Ainda não testou? Baixe e use grátis por 7&nbsp;dias, sem cartão e sem key.</p><a class="btn sec js-download" href="#comecar">Baixar e testar grátis</a></div>
   <button class="renewlink" type="button" id="renew-open" aria-expanded="false" aria-controls="renew">Já tem uma key? Renovar</button>
   <div class="renew" id="renew" hidden>
     <h3 id="renew-t">Já tem uma key? Renove sem trocar de key</h3>
@@ -275,8 +275,8 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
   <p class="pixnote">Pagamento por Pix pelo Mercado Pago. A key aparece na tela assim que o Pix cai, normalmente em segundos.</p>
   <div class="guar">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-    <div><h3>Garantia de 7 dias</h3>
-    <p>Comprou e não gostou? Peça o reembolso em até 7 dias depois da compra, pelo e-mail ou pelo Discord, e devolvemos o valor pelo Pix. A key é cancelada quando o reembolso é feito. E antes de comprar você ainda pode usar o teste grátis.</p></div>
+    <div><h3>Garantia de 7&nbsp;dias</h3>
+    <p>Comprou e não gostou? Peça o reembolso em até 7&nbsp;dias depois da compra, pelo e-mail ou pelo Discord, e devolvemos o valor pelo Pix. A key é cancelada quando o reembolso é feito. E antes de comprar você ainda pode usar o teste grátis.</p></div>
   </div>
 </div></section>
 
@@ -370,12 +370,12 @@ details p{color:var(--mut);margin-top:10px}
     <details><summary>Preciso reiniciar a live para mudar o delay?</summary><p>Não. Você muda com a live no ar. Se aumentar, a live volta e repete o trecho; se diminuir, ela pula para frente.</p></details>
     <details><summary>Eu vejo minha live com atraso?</summary><p>Não. A prévia do OBS continua sem atraso para você. Só o público recebe a live atrasada.</p></details>
     <details><summary>Funciona na Twitch e no YouTube ao mesmo tempo?</summary><p>Sim. Também funciona no Kick e em qualquer servidor RTMP. Você liga e encerra cada plataforma separadamente.</p></details>
-    <details><summary>Qual o tamanho máximo do delay?</summary><p>Até 20 minutos por padrão. Só dá para voltar até onde a live já foi gravada: se ela começou há 30 s, o app volta no máximo 30 s.</p></details>
+    <details><summary>Qual o tamanho máximo do delay?</summary><p>Até 20&nbsp;minutos por padrão. Só dá para voltar até onde a live já foi gravada: se ela começou há 30&nbsp;s, o app volta no máximo 30&nbsp;s.</p></details>
     <details><summary>O que acontece quando o teste grátis acaba?</summary><p>O app pede uma key para continuar. Se o teste acabar com a live no ar, ela não cai: o bloqueio vale na próxima vez que você abrir o app.</p></details>
     <details><summary>Minha key funciona em mais de um PC?</summary><p>Cada key fica ativa em um PC. Se trocar de computador, fale com a gente que liberamos a key para o PC novo.</p></details>
-    <details><summary>Precisa de internet o tempo todo?</summary><p>Só para ativar. Depois, o app funciona até 3 dias sem verificar a licença.</p></details>
+    <details><summary>Precisa de internet o tempo todo?</summary><p>Só para ativar. Depois, o app funciona até 3&nbsp;dias sem verificar a licença.</p></details>
     <details><summary>Paguei o Pix e a key não apareceu. E agora?</summary><p>Normalmente ela aparece em segundos na tela e também chega no seu e-mail. Se fechou a página, use <a href="#recuperar">Recuperar minha key</a> com o e-mail da compra. Ainda com problema? Fale com a gente pelo e-mail ou pelo Discord.</p></details>
-    <details><summary>Como funciona o reembolso?</summary><p>Você tem 7 dias depois da compra para pedir. Mande uma mensagem pelo e-mail ou pelo Discord com o e-mail da compra. Devolvemos o valor pelo Pix e a key é cancelada.</p></details>
+    <details><summary>Como funciona o reembolso?</summary><p>Você tem 7&nbsp;dias depois da compra para pedir. Mande uma mensagem pelo e-mail ou pelo Discord com o e-mail da compra. Devolvemos o valor pelo Pix e a key é cancelada.</p></details>
     <details><summary>Perdi minha key. Dá para recuperar?</summary><p>Sim. Em <a href="#recuperar">Recuperar minha key</a>, digite o e-mail usado na compra e ela chega de novo no seu e-mail.</p></details>
     <details><summary>Como falo com o suporte?</summary><p>Pelo e-mail <b>Oliveira_7b@live.com</b> ou pelo Discord <b>npz1n</b>.</p></details>
     <details><summary>O Windows mostrou "O Windows protegeu o computador". E agora?</summary><p>Isso aparece com programas novos que ainda não têm assinatura digital. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</p></details>
@@ -457,7 +457,7 @@ if (window.top !== window.self) { document.documentElement.style.display = "none
   // ---------- compra por Pix
   const PAY = "https://lckwlsyriqwofursyjzq.supabase.co/functions/v1/delaylive-checkout";
   const $ = id => document.getElementById(id);
-  const brl = v => "R$ " + Number(v).toFixed(2).replace(".", ",");
+  const brl = v => "R$\u00a0" + Number(v).toFixed(2).replace(".", ",");
   const call = body => fetch(PAY, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)})
     .then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "Erro ao falar com o pagamento."); return j; });
   const LABEL = {mensal: "mensal (30 dias)", anual: "anual (1 ano)", vitalicia: "vitalícia"};
